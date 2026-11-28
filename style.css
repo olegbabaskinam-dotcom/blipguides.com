@@ -390,3 +390,6 @@ figcaption b{color:var(--acc)}
 .leaflet-popup-content .lm-ph{display:block;width:220px;height:124px;object-fit:cover;border-radius:8px;margin:0 0 8px}
 
 .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;margin:18px 0}.shots figure{margin:0}.shots figcaption{font-size:11px;line-height:1.35}
+
+/* 28.11: карта Leaflet не перекрывает шапку при прокрутке */
+.lmap,.lm-map,.mapwrap,.gmap{position:relative;isolation:isolate;z-index:0}
