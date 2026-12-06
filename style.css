@@ -474,3 +474,10 @@ body.vd-lock{overflow:hidden}
 .vf-bar span{display:block;height:100%;width:0;background:var(--acc);transition:width .2s}
 .vf-msg{min-height:1.4em;margin:0;color:#2FBF71;font-weight:600}
 .vf-msg.bad{color:#E5484D}
+.vf-done{max-width:640px;margin-top:18px;padding:32px 28px;border:1px solid #2FBF71;background:rgba(47,191,113,.08);text-align:center;outline:none}
+.vf-done .vf-title{margin:14px 0 10px;font-size:28px;font-weight:800;line-height:1.2}
+.vf-done p{margin:0 auto 18px;max-width:520px}
+.vf-done .vd-top{justify-content:center;margin:0}
+.vf-ok{width:64px;height:64px;margin:0 auto;border-radius:50%;background:#2FBF71;color:#fff;font-size:34px;line-height:64px;font-weight:700}
+.vf .btn,.vf-done .btn{font-size:15px}
+.vf[hidden],.vf-done[hidden]{display:none}

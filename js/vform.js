@@ -33,6 +33,15 @@
     v.onerror=function(){ URL.revokeObjectURL(u); dur=null; say('Не получилось прочитать длительность видео. Попробуйте mp4.',true) };
     v.src=u;
   });
+  /* экран «Заявка отправлена» вместо формы */
+  function done(){
+    var d=document.createElement('div'); d.className='vf-done'; d.setAttribute('role','status'); d.tabIndex=-1;
+    d.innerHTML='<div class="vf-ok" aria-hidden="true">✓</div><div class="vf-title">Заявка отправлена!</div>'+
+      '<p>Спасибо, что поделились своим клипом с Blip Guides. Мы получили его и посмотрим в ближайшее время. Если клип пройдёт отбор, он появится на сайте с вашим ником.</p>'+
+      '<div class="vd-top"><button class="btn vf-again" type="button">Отправить ещё одно видео</button><a class="btn vd-send" href="/video/">Смотреть видео игроков</a></div>';
+    f.hidden=true; f.parentNode.insertBefore(d,f); d.focus(); d.scrollIntoView({behavior:'smooth',block:'center'});
+    d.querySelector('.vf-again').onclick=function(){ d.remove(); f.hidden=false; f.elements.nick.focus() };
+  }
   function upload(url,file,ct){
     return new Promise(function(res,rej){
       var x=new XMLHttpRequest(); x.open('PUT',url); x.setRequestHeader('Content-Type',ct);
@@ -61,7 +70,7 @@
     var ct=file?(file.type||({mov:'video/quicktime',webm:'video/webm'}[(file.name.split('.').pop()||'').toLowerCase()]||'video/mp4')):'';
     var body={nick:nick,link:link,rubric:E.rubric.value,desc:E.desc.value.trim(),channel:ch,rights:true,age18:true,token:tok,
       file:file?{name:file.name.slice(0,120),size:file.size,type:ct,duration:Math.round(dur*10)/10}:null};
-    btn.disabled=true; say(file?'Готовим загрузку…':'Отправляем…');
+    btn.disabled=true; btn.textContent='Отправляем…'; say(file?'Готовим загрузку…':'Отправляем заявку…');
     fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
       .then(function(r){return r.json().then(function(j){ if(!r.ok) throw new Error(j.error||'Ошибка'); return j })})
       .then(function(j){
@@ -72,8 +81,8 @@
             .then(function(r){return r.json().then(function(k){ if(!r.ok) throw new Error(k.error||'Ошибка'); return k })});
         });
       })
-      .then(function(){ f.reset(); dur=null; bar.hidden=true; say('Спасибо! Если клип пройдёт отбор, он появится на сайте с твоим ником.') })
+      .then(function(){ f.reset(); dur=null; bar.hidden=true; say(''); done() })
       .catch(function(err){ say((err&&err.message&&!/^(upload|network)/.test(err.message))?err.message:'Не получилось отправить. Попробуйте ещё раз.',true) })
-      .then(function(){ btn.disabled=false; try{ turnstile.reset(tsId) }catch(e){} });
+      .then(function(){ btn.disabled=false; btn.textContent='Отправить'; try{ turnstile.reset(tsId) }catch(e){} });
   });
 })();
