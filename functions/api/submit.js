@@ -14,6 +14,36 @@ const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')
 async function sha(s) { return hex(await crypto.subtle.digest('SHA-256', enc.encode(s))); }
 async function hmac(key, s) { const k = await crypto.subtle.importKey('raw', typeof key === 'string' ? enc.encode(key) : key, { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']); return crypto.subtle.sign('HMAC', k, enc.encode(s)); }
 const rfc = s => encodeURIComponent(s).replace(/[!'()*]/g, c => '%' + c.charCodeAt(0).toString(16).toUpperCase());
+async function presignGet(env, key, secs = 604800) {
+  const host = `${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`;
+  const bucket = env.R2_SUBMIT_BUCKET || 'blipguides-submissions';
+  const amz = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); const day = amz.slice(0, 8);
+  const scope = `${day}/auto/s3/aws4_request`;
+  const path = '/' + [bucket, ...key.split('/')].map(rfc).join('/');
+  const q = { 'X-Amz-Algorithm': 'AWS4-HMAC-SHA256', 'X-Amz-Credential': `${env.R2_ACCESS_KEY_ID}/${scope}`, 'X-Amz-Date': amz, 'X-Amz-Expires': String(secs), 'X-Amz-SignedHeaders': 'host' };
+  const qs = Object.keys(q).sort().map(k => `${rfc(k)}=${rfc(q[k])}`).join('&');
+  const creq = ['GET', path, qs, `host:${host}\n`, 'host', 'UNSIGNED-PAYLOAD'].join('\n');
+  const sts = ['AWS4-HMAC-SHA256', amz, scope, await sha(creq)].join('\n');
+  let k = await hmac('AWS4' + env.R2_SECRET_ACCESS_KEY, day);
+  k = await hmac(k, 'auto'); k = await hmac(k, 's3'); k = await hmac(k, 'aws4_request');
+  return `https://${host}${path}?${qs}&X-Amz-Signature=${hex(await hmac(k, sts))}`;
+}
+// Уведомление в Telegram (переменные TG_BOT_TOKEN и TG_CHAT_ID; без них просто не отправляется)
+const esc = s => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+async function notify(env, meta, videoUrl) {
+  if (!env.TG_BOT_TOKEN || !env.TG_CHAT_ID) return;
+  const L = [`🎬 <b>Новая заявка — видео GTA 6</b>`, `Ник: <b>${esc(meta.nick)}</b>`, `Рубрика: ${esc(meta.rubric_name)}`];
+  if (meta.desc) L.push(`Описание: ${esc(meta.desc)}`);
+  if (meta.link) L.push(`Ссылка: ${esc(meta.link)}`);
+  if (meta.file) L.push(`Файл: ${esc(meta.file.name)} · ${(meta.file.stored_size || meta.file.size) / 1048576 > 0 ? ((meta.file.stored_size || meta.file.size) / 1048576).toFixed(1) : '?'} МБ · ${esc(meta.file.duration)} с`);
+  if (videoUrl) L.push(`<a href="${esc(videoUrl)}">Смотреть видео</a> (ссылка работает 7 дней)`);
+  if (meta.channel) L.push(`Канал автора: ${esc(meta.channel)}`);
+  L.push(`Папка в R2: <code>submissions/${esc(meta.id)}/</code>`);
+  try {
+    await fetch(`https://api.telegram.org/bot${env.TG_BOT_TOKEN}/sendMessage`, { method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ chat_id: env.TG_CHAT_ID, text: L.join('\n'), parse_mode: 'HTML', disable_web_page_preview: true }) });
+  } catch (e) {}
+}
 async function presignPut(env, key, contentType) {
   const host = `${env.R2_ACCOUNT_ID}.r2.cloudflarestorage.com`;
   const bucket = env.R2_SUBMIT_BUCKET || 'blipguides-submissions';
@@ -52,7 +82,7 @@ async function rateLimit(env, request) {
   if (Math.random() < 0.05) await env.DB.prepare('DELETE FROM rl WHERE ts < ?').bind(now - 86400).run();
   return true;
 }
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.SUBMISSIONS) return json({ error: 'Приём видео ещё не настроен. Попробуйте позже.' }, 503);
   let b; try { b = await request.json(); } catch (e) { return json({ error: 'Неверный запрос.' }, 400); }
 
@@ -71,6 +101,7 @@ export async function onRequestPost({ request, env }) {
     if (head.size > MAXB) { await env.SUBMISSIONS.delete(key); return json({ error: 'Файл больше 100 МБ.' }, 400); }
     meta.uploaded = true; meta.file.stored_size = head.size; meta.uploaded_at = new Date().toISOString();
     await env.SUBMISSIONS.put(`submissions/${id}/meta.json`, JSON.stringify(meta, null, 2), { httpMetadata: { contentType: 'application/json' } });
+    waitUntil(presignGet(env, key).then(u => notify(env, meta, u)));
     return json({ ok: true });
   }
 
@@ -110,7 +141,7 @@ export async function onRequestPost({ request, env }) {
     country: (request.cf && request.cf.country) || null,
   };
   await env.SUBMISSIONS.put(`submissions/${id}/meta.json`, JSON.stringify(meta, null, 2), { httpMetadata: { contentType: 'application/json' } });
-  if (!f) return json({ ok: true, id });
+  if (!f) { waitUntil(notify(env, meta, null)); return json({ ok: true, id }); }
   const upload = await presignPut(env, `submissions/${id}/video.${ext}`, f.type);
   return json({ ok: true, id, upload, sig: hex(await hmac(await secretKey(env), id)) });
 }
