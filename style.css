@@ -542,3 +542,6 @@ body.vd-lock{overflow:hidden}
 .vd-ov-au .vd-au-btn2{color:#fff;border-color:rgba(255,255,255,.3)}
 .vd-ov-orig{display:none}
 @media (max-width:1000px){.vd-ov-au{display:none}.vd-ov-orig:not([hidden]){display:inline-block}}
+.vd-au-ab{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
+.vd-ov-au .vd-au-ab{color:rgba(255,255,255,.8)}
+.vd-au-ab[hidden]{display:none}
