@@ -131,7 +131,7 @@
       '<button class="vd-ov-play" type="button" aria-label="Смотреть" hidden>▶</button>'+
       '<div class="vd-ov-info"><b></b><span class="vd-ov-a"></span> · <span class="vd-v vd-ov-n"></span></div>'+
       '<aside class="vd-au vd-ov-au"><div class="vd-au-tag">Клип игрока</div><div class="vd-au-h"><img class="vd-au-av" alt="" width="64" height="64"><div><b class="vd-au-nm"></b><span class="vd-au-h2"></span></div></div><p class="vd-au-ab"></p>'+
-      '<a class="vd-au-btn" target="_blank" rel="noopener nofollow ugc">Instagram-аккаунт ↗</a><a class="vd-au-btn2" target="_blank" rel="noopener nofollow ugc">Смотреть оригинал ↗</a><div class="vd-au-n"><span class="vd-au-r"></span> · <span class="vd-v vd-au-v"></span></div></aside>';
+      '<a class="vd-au-btn" target="_blank" rel="noopener nofollow ugc">Instagram-аккаунт ↗</a><a class="vd-au-btn2" target="_blank" rel="noopener nofollow ugc">Смотреть оригинал ↗</a><p class="vd-au-ds"><b>О ролике.</b> <span></span></p><div class="vd-au-n"><span class="vd-au-r"></span> · <span class="vd-v vd-au-v"></span></div></aside>';
     document.body.appendChild(ov);
     v1=$('.vd-ov-v',ov); v2=$('.vd-ov-pre',ov); info=$('.vd-ov-info',ov);
     OP=player(v1,ov);
@@ -153,7 +153,7 @@
     var o=$('.vd-ov-orig',ov); o.hidden=!c.o; o.href=c.o||'#';
     var au=$('.vd-ov-au',ov),av=$('.vd-au-av',au),ib=$('.vd-au-btn',au),ob=$('.vd-au-btn2',au),vv=$('.vd-au-v',au);
     av.hidden=!c.av; if(c.av){ av.src=c.av; av.alt=c.a }
-    $('.vd-au-nm',au).textContent=c.nm||c.a; $('.vd-au-h2',au).textContent=c.a; $('.vd-au-r',au).textContent=c.r; var ab=$('.vd-au-ab',au); ab.textContent=c.ab||''; ab.hidden=!c.ab;
+    $('.vd-au-nm',au).textContent=c.nm||c.a; $('.vd-au-h2',au).textContent=c.a; $('.vd-au-r',au).textContent=c.r; var ab=$('.vd-au-ab',au); ab.textContent=c.ab||''; ab.hidden=!c.ab; var ds=$('.vd-au-ds',au); $('span',ds).textContent=c.ds||''; ds.hidden=!c.ds;
     ib.hidden=!c.iu; ib.href=c.iu||'#'; ob.hidden=!c.o; ob.href=c.o||'#';
     vv.setAttribute('data-s',c.s); vv.textContent=(c.s in counts)?fmt(counts[c.s]):'';
     var qq='?v='+encodeURIComponent(c.s)+(shuffled?'&mix=1':'');

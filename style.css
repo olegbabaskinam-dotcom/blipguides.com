@@ -545,3 +545,13 @@ body.vd-lock{overflow:hidden}
 .vd-au-ab{margin:0;font-size:14px;line-height:1.45;color:var(--muted)}
 .vd-ov-au .vd-au-ab{color:rgba(255,255,255,.8)}
 .vd-au-ab[hidden]{display:none}
+.vd-au-ds{margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:14px;line-height:1.45}
+.vd-au-ds b{font-weight:700}
+.vd-ov-au .vd-au-ds{border-top-color:rgba(255,255,255,.15);color:#fff}
+.vd-au-ds[hidden]{display:none}
+.vd-ov-au{gap:10px;padding:16px;max-height:calc(100vh - 110px);overflow-y:auto}
+.vd-ov-au .vd-au-av{width:52px;height:52px}
+.vd-ov-au .vd-au-ab,.vd-ov-au .vd-au-ds{font-size:13px;line-height:1.4}
+.vd-ov-au .vd-au-btn,.vd-ov-au .vd-au-btn2{padding:8px 10px}
+.vd-ov-au .vd-au-ds{padding-top:10px}
+.vd-ov-au{width:330px}
