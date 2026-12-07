@@ -562,3 +562,6 @@ body.vd-lock{overflow:hidden}
 ::-webkit-scrollbar-thumb:hover{background-color:var(--acc)}
 .lm-bar,.lm-sub{scrollbar-width:auto}
 @supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--acc) transparent}}
+/* 07.12: видео в ленте чистое — название и подпись не на кадре, а в плашке справа (на телефоне плашки нет — подпись остаётся) */
+.vd-au-t{display:block;font:700 18px/1.25 var(--head);color:#fff}
+@media (min-width:1001px){.vd-ov-info{display:none}}
