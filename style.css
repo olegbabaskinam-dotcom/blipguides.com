@@ -555,3 +555,10 @@ body.vd-lock{overflow:hidden}
 .vd-ov-au .vd-au-btn,.vd-ov-au .vd-au-btn2{padding:8px 10px}
 .vd-ov-au .vd-au-ds{padding-top:10px}
 .vd-ov-au{width:330px}
+/* 07.12: полосы прокрутки в стиле сайта (вертикальные и горизонтальные — плашки, метки карты, лента) */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:#C645F0;background:color-mix(in srgb,var(--acc) 55%,transparent);border:3px solid transparent;border-radius:10px;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background-color:var(--acc)}
+.lm-bar,.lm-sub{scrollbar-width:auto}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-width:thin;scrollbar-color:var(--acc) transparent}}
