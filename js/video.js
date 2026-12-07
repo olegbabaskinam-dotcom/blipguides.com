@@ -129,7 +129,9 @@
       '<div class="vd-ov-top"><a class="vd-ov-orig" href="#" target="_blank" rel="noopener nofollow ugc" hidden>Оригинал ↗</a><a class="vd-ov-card" href="#">Карточка видео</a><a class="vd-ov-send" href="/video/otpravit/">＋ Своё видео</a><button class="vd-ov-x" type="button" aria-label="Закрыть">✕</button></div>'+
       '<button class="vd-ov-prev" type="button" aria-label="Предыдущее видео">‹</button><button class="vd-ov-next" type="button" aria-label="Следующее видео">›</button>'+
       '<button class="vd-ov-play" type="button" aria-label="Смотреть" hidden>▶</button>'+
-      '<div class="vd-ov-info"><b></b><span class="vd-ov-a"></span> · <span class="vd-v vd-ov-n"></span></div>';
+      '<div class="vd-ov-info"><b></b><span class="vd-ov-a"></span> · <span class="vd-v vd-ov-n"></span></div>'+
+      '<aside class="vd-au vd-ov-au"><div class="vd-au-tag">Клип игрока</div><div class="vd-au-h"><img class="vd-au-av" alt="" width="64" height="64"><div><b class="vd-au-nm"></b><span class="vd-au-h2"></span></div></div>'+
+      '<a class="vd-au-btn" target="_blank" rel="noopener nofollow ugc">Instagram-аккаунт ↗</a><a class="vd-au-btn2" target="_blank" rel="noopener nofollow ugc">Смотреть оригинал ↗</a><div class="vd-au-n"><span class="vd-au-r"></span> · <span class="vd-v vd-au-v"></span></div></aside>';
     document.body.appendChild(ov);
     v1=$('.vd-ov-v',ov); v2=$('.vd-ov-pre',ov); info=$('.vd-ov-info',ov);
     OP=player(v1,ov);
@@ -149,6 +151,11 @@
     var n=$('.vd-ov-n',info); n.setAttribute('data-s',c.s); n.textContent=(c.s in counts)?fmt(counts[c.s]):'';
     $('.vd-ov-card',ov).href=c.u;
     var o=$('.vd-ov-orig',ov); o.hidden=!c.o; o.href=c.o||'#';
+    var au=$('.vd-ov-au',ov),av=$('.vd-au-av',au),ib=$('.vd-au-btn',au),ob=$('.vd-au-btn2',au),vv=$('.vd-au-v',au);
+    av.hidden=!c.av; if(c.av){ av.src=c.av; av.alt=c.a }
+    $('.vd-au-nm',au).textContent=c.nm||c.a; $('.vd-au-h2',au).textContent=c.a; $('.vd-au-r',au).textContent=c.r;
+    ib.hidden=!c.iu; ib.href=c.iu||'#'; ob.hidden=!c.o; ob.href=c.o||'#';
+    vv.setAttribute('data-s',c.s); vv.textContent=(c.s in counts)?fmt(counts[c.s]):'';
     var qq='?v='+encodeURIComponent(c.s)+(shuffled?'&mix=1':'');
     try{ history.replaceState(history.state,'',location.pathname+qq) }catch(e){}
     var p=v1.play(); if(p&&p.catch) p.catch(function(){ $('.vd-ov-play',ov).hidden=false });

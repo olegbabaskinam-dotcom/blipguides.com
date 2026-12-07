@@ -521,3 +521,24 @@ body.vd-lock{overflow:hidden}
 .vd-ov-top,.vd-ov-prev,.vd-ov-next,.vd-ov-info{transition:opacity .25s}
 .vd-ov.vp-idle .vd-ov-top,.vd-ov.vp-idle .vd-ov-prev,.vd-ov.vp-idle .vd-ov-next,.vd-ov.vp-idle .vd-ov-info{opacity:0;pointer-events:none}
 .vd-ov-play{z-index:4}
+/* 07.12: плашка автора клипа (честно: аватар, имя, @ник, Instagram, оригинал) */
+.vd-row{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin:14px 0}
+.vd-row .vd-player{flex:0 1 420px;margin:0}
+.vd-au{flex:0 1 280px;display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid var(--line);background:var(--bg2);box-sizing:border-box}
+.vd-au-tag{align-self:flex-start;padding:3px 8px;background:var(--acc);color:#fff;font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.vd-au-h{display:flex;align-items:center;gap:12px}
+.vd-au-av{flex:none;width:64px;height:64px;border-radius:50%;object-fit:cover;background:#fff}
+.vd-au-av[hidden]{display:none}
+.vd-au-h b{display:block;font-size:17px;line-height:1.2;word-break:break-word}
+.vd-au-h span{display:block;color:var(--muted);font:500 13px var(--mono)}
+.vd-au-btn,.vd-au-btn2{display:block;padding:10px 12px;text-align:center;font:700 13px var(--mono);text-decoration:none}
+.vd-au-btn{background:var(--acc);color:#fff}
+.vd-au-btn2{border:1px solid var(--line);color:var(--text)}
+.vd-au-btn:hover{opacity:.9}.vd-au-btn2:hover{border-color:var(--acc);color:var(--acc)}
+.vd-au-btn[hidden],.vd-au-btn2[hidden]{display:none}
+.vd-au-n{color:var(--muted);font:500 12px var(--mono)}
+.vd-ov-au{position:absolute;z-index:4;top:50%;left:calc(50% + min(50vw, 100vh * .28125) + 24px);width:260px;transform:translateY(-50%);background:rgba(18,18,20,.92);border-color:rgba(255,255,255,.15);color:#fff}
+.vd-ov-au .vd-au-h b{color:#fff}
+.vd-ov-au .vd-au-btn2{color:#fff;border-color:rgba(255,255,255,.3)}
+.vd-ov-orig{display:none}
+@media (max-width:1000px){.vd-ov-au{display:none}.vd-ov-orig:not([hidden]){display:inline-block}}
